@@ -1,13 +1,20 @@
 import { createBrowserRouter } from "react-router";
+import RootLayout from "@/components/layout/RootLayout";
+import { PATHS } from "@/routes/paths";
 
-// Each page is loaded only when its route is visited
+// Pages are lazy-loaded; the layout is always needed, so it is imported directly
 export const router = createBrowserRouter([
   {
-    path: "/",
-    lazy: async () => ({ Component: (await import("@/pages/Home")).default }),
-  },
-  {
-    path: "*",
-    lazy: async () => ({ Component: (await import("@/pages/NotFound")).default }),
+    element: <RootLayout />,
+    children: [
+      {
+        path: PATHS.home,
+        lazy: async () => ({ Component: (await import("@/pages/Home")).default }),
+      },
+      {
+        path: "*",
+        lazy: async () => ({ Component: (await import("@/pages/NotFound")).default }),
+      },
+    ],
   },
 ]);
