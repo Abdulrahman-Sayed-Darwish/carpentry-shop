@@ -2,12 +2,13 @@ import { useQuery } from "@tanstack/react-query";
 import { Helmet } from "react-helmet-async";
 import { api } from "@/api/axios";
 import { siteConfig } from "@/config/siteConfig";
+import { ENDPOINTS } from "@/api/endpoints";
 
 export default function Home() {
   // Temporary: proves frontend, backend and CORS work together
   const health = useQuery({
     queryKey: ["health"],
-    queryFn: async () => (await api.get<{ status: string }>("/health")).data,
+    queryFn: async () => (await api.get<{ status: string }>(ENDPOINTS.HEALTH)).data,
   });
 
   return (
