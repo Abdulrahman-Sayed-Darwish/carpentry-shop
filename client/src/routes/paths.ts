@@ -3,6 +3,7 @@ export const PATHS = {
   home: "/",
   products: "/products",
   productDetails: (id: string) => `/products/${id}`,
+  productsByCategory: (categoryId: string) => `/products?category=${categoryId}`,
   customRequest: "/custom-request",
   cart: "/cart",
   login: "/login",
