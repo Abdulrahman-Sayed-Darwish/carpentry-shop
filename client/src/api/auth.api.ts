@@ -14,12 +14,6 @@ export const AuthApi = {
     return response.data.data;
   },
 
-  // The refresh cookie is sent automatically (withCredentials)
-  async refresh(): Promise<AuthSession> {
-    const response = await api.post<ApiResponse<AuthSession>>(ENDPOINTS.AUTH.REFRESH);
-    return response.data.data;
-  },
-
   async logout(): Promise<void> {
     await api.post(ENDPOINTS.AUTH.LOGOUT);
   },
