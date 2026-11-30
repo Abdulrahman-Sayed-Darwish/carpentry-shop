@@ -9,4 +9,5 @@ export const PATHS = {
   cart: "/cart",
   login: "/login",
   register: "/register",
+  admin: "/admin",
 } as const;

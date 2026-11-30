@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, ShoppingCart, X } from "lucide-react";
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useLocation } from "react-router";
+import Button from "@/components/ui/Button";
 import { siteConfig } from "@/config/siteConfig";
+import { useLogout } from "@/hooks/useAuth";
 import { PATHS } from "@/routes/paths";
 import { useAuthStore } from "@/store/auth.store";
 
@@ -9,32 +11,51 @@ const NAV_LINKS = [
   { to: PATHS.home, label: "الرئيسية", end: true },
   { to: PATHS.products, label: "المنتجات" },
   { to: PATHS.customRequest, label: "طلب تصنيع مخصوص" },
-  { to: PATHS.login, label: "دخول" },
 ];
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
-  `flex w-full min-h-11 items-center rounded-field px-3 transition-colors hover:text-primary md:inline-flex md:w-auto ${
+  `flex w-full min-h-11 items-center whitespace-nowrap rounded-field px-3 text-sm font-medium transition-colors hover:text-primary md:inline-flex md:w-auto md:shrink-0 ${
     isActive ? "font-bold text-primary" : "text-text"
   }`;
 
 const iconButtonClass =
-  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-field transition-colors hover:text-primary";
+  "inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-field text-text transition-colors hover:text-primary";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const isLogedin = useAuthStore((state) => state.user);
-  const authStatus = useAuthStore((state) => state.status);
+  const { pathname } = useLocation();
+  const status = useAuthStore((state) => state.status);
+  const user = useAuthStore((state) => state.user);
+  const logout = useLogout();
+
+  const closeMenu = () => setOpen(false);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
   return (
-    <header className="relative border-b border-border bg-surface">
-      <div className="mx-auto flex max-w-300 items-center gap-2 px-4 py-2">
-        <Link to={PATHS.home} className="me-auto font-heading text-xl font-bold text-primary">
+    <header className="sticky top-0 z-40 border-b border-border bg-surface/95 backdrop-blur-sm">
+      <div className="mx-auto flex max-w-300 flex-wrap items-center justify-between gap-2 px-4 py-2 md:flex-nowrap md:gap-4">
+        <Link
+          to={PATHS.home}
+          onClick={closeMenu}
+          className="me-auto shrink-0 font-heading text-xl font-bold whitespace-nowrap text-primary transition-opacity hover:opacity-90"
+        >
           {siteConfig.name}
         </Link>
 
-        {/* Cart + mobile menu toggle */}
-        <div className="order-2 flex items-center gap-1 md:order-3">
-          <NavLink to={PATHS.cart} className={iconButtonClass} aria-label="السلة">
-            <ShoppingCart aria-hidden="true" size={22} />
+        {/* Cart + mobile menu toggle. Icon-only controls need an aria-label */}
+        <div className="order-2 flex shrink-0 items-center gap-1 md:order-3">
+          <NavLink
+            to={PATHS.cart}
+            onClick={closeMenu}
+            className={({ isActive }) =>
+              `${iconButtonClass} ${isActive ? "bg-primary/10 text-primary" : ""}`
+            }
+            aria-label="السلة"
+          >
+            <ShoppingCart aria-hidden="true" size={21} />
           </NavLink>
 
           <button
@@ -45,42 +66,65 @@ export default function Header() {
             aria-controls="main-nav"
             onClick={() => setOpen((value) => !value)}
           >
-            {open ? <X aria-hidden="true" size={22} /> : <Menu aria-hidden="true" size={22} />}
+            {open ? <X aria-hidden="true" size={21} /> : <Menu aria-hidden="true" size={21} />}
           </button>
         </div>
 
         <nav
           id="main-nav"
           aria-label="القائمة الرئيسية"
-          className={`absolute inset-x-0 top-full z-50 origin-top border-b border-border bg-surface px-4 py-2 shadow-lg transition-all duration-200 ease-out md:static md:order-2 md:w-auto md:border-none md:bg-transparent md:p-0 md:shadow-none ${
-            open
-              ? "pointer-events-auto visible translate-y-0 opacity-100"
-              : "pointer-events-none invisible -translate-y-2 opacity-0 md:pointer-events-auto md:visible md:translate-y-0 md:opacity-100"
-          }`}
+          className={`${
+            open ? "block" : "hidden"
+          } order-3 w-full border-t border-border/70 pt-2 md:order-2 md:block md:w-auto md:border-none md:pt-0`}
         >
-          <ul className="flex flex-col gap-1 md:flex-row md:items-center">
+          <ul className="flex flex-col gap-1 md:flex-row md:items-center md:gap-1.5">
             {NAV_LINKS.map((link) => (
               <li key={link.to}>
-                <NavLink
-                  to={link.to}
-                  end={"end" in link}
-                  className={linkClass}
-                  onClick={() => setOpen(false)}
-                >
-                  {link.to === PATHS.login ? (
-                    authStatus === "loading" ? (
-                      <span className="inline-block h-4 w-12 animate-pulse rounded" />
-                    ) : authStatus === "authenticated" ? (
-                      "خروج"
-                    ) : (
-                      "دخول"
-                    )
-                  ) : (
-                    link.label
-                  )}
+                <NavLink to={link.to} end={"end" in link} className={linkClass} onClick={closeMenu}>
+                  {link.label}
                 </NavLink>
               </li>
             ))}
+
+            {/* Nothing is rendered while the session is being restored, to avoid a login-link flicker */}
+            {status === "guest" && (
+              <li className="md:ms-1">
+                <NavLink to={PATHS.login} className={linkClass} onClick={closeMenu}>
+                  دخول
+                </NavLink>
+              </li>
+            )}
+
+            {status === "authenticated" && user && (
+              <>
+                {user.role === "admin" && (
+                  <li>
+                    <NavLink to={PATHS.admin} className={linkClass} onClick={closeMenu}>
+                      لوحة التحكم
+                    </NavLink>
+                  </li>
+                )}
+
+                <li className="my-1 border-t border-border/60 pt-2 md:my-0 md:ms-2 md:flex md:items-center md:gap-2 md:border-s md:border-t-0 md:ps-3 md:pt-0">
+                  <span className="flex min-h-10 items-center px-3 text-sm whitespace-nowrap text-muted md:min-h-0 md:px-0">
+                    مرحبًا، <bdi className="ms-1 font-semibold text-text">{user.username}</bdi>
+                  </span>
+
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    loading={logout.isPending}
+                    className="w-full justify-start px-3 md:w-auto md:justify-center"
+                    onClick={() => {
+                      closeMenu();
+                      logout.mutate();
+                    }}
+                  >
+                    خروج
+                  </Button>
+                </li>
+              </>
+            )}
           </ul>
         </nav>
       </div>
