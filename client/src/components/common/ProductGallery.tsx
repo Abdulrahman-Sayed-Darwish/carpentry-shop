@@ -6,7 +6,7 @@ export default function ProductGallery({ images, name }: { images: string[]; nam
 
   if (images.length === 0) {
     return (
-      <div className="flex aspect-[4/3] items-center justify-center rounded-card border border-border bg-background text-muted">
+      <div className="flex aspect-4/3 items-center justify-center rounded-card border border-border bg-background text-muted">
         لا توجد صورة
       </div>
     );
@@ -14,7 +14,7 @@ export default function ProductGallery({ images, name }: { images: string[]; nam
 
   return (
     <div>
-      <div className="aspect-[4/3] overflow-hidden rounded-card border border-border bg-background">
+      <div className="aspect-4/3 overflow-hidden rounded-card border border-border bg-background">
         <img
           src={optimizeImage(images[selected], 1000)}
           alt={`${name} (صورة ${selected + 1} من ${images.length})`}

@@ -123,7 +123,17 @@ exports.refresh = async (req, res, next) => {
 
     setRefreshCookie(res, newRefreshToken);
 
-    res.json({ data: { accessToken: signAccessToken(user) } });
+    res.json({
+      data: {
+        accessToken: signAccessToken(user),
+        user: {
+          id: user._id,
+          username: user.username,
+          email: user.email,
+          role: user.role,
+        },
+      },
+    });
   } catch (err) {
     next(err);
   }
