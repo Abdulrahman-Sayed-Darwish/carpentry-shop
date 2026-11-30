@@ -8,4 +8,5 @@ export const PATHS = {
   customRequest: "/custom-request",
   cart: "/cart",
   login: "/login",
+  register: "/register",
 } as const;

@@ -3,6 +3,7 @@ import { Menu, ShoppingCart, X } from "lucide-react";
 import { Link, NavLink } from "react-router";
 import { siteConfig } from "@/config/siteConfig";
 import { PATHS } from "@/routes/paths";
+import { useAuthStore } from "@/store/auth.store";
 
 const NAV_LINKS = [
   { to: PATHS.home, label: "الرئيسية", end: true },
@@ -21,7 +22,8 @@ const iconButtonClass =
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-
+  const isLogedin = useAuthStore((state) => state.user);
+  const authStatus = useAuthStore((state) => state.status);
   return (
     <header className="relative border-b border-border bg-surface">
       <div className="mx-auto flex max-w-300 items-center gap-2 px-4 py-2">
@@ -65,7 +67,17 @@ export default function Header() {
                   className={linkClass}
                   onClick={() => setOpen(false)}
                 >
-                  {link.label}
+                  {link.to === PATHS.login ? (
+                    authStatus === "loading" ? (
+                      <span className="inline-block h-4 w-12 animate-pulse rounded" />
+                    ) : authStatus === "authenticated" ? (
+                      "خروج"
+                    ) : (
+                      "دخول"
+                    )
+                  ) : (
+                    link.label
+                  )}
                 </NavLink>
               </li>
             ))}
