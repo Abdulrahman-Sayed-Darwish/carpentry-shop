@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 
-const DEFAULT_AUTH_IMAGE = "/images/auth-wood.jpg";
-
+import defaultAuthImage from "@/assets/images/auth-wood.png";
 interface AuthAside {
   title: string;
   text: string;
@@ -28,7 +27,7 @@ export default function AuthLayout({ heading, subheading, aside, children }: Aut
         {/* Decorative panel: hidden on mobile, so its image is never downloaded there */}
         <aside className="relative hidden bg-primary-dark lg:block">
           <img
-            src={aside.image ?? DEFAULT_AUTH_IMAGE}
+            src={aside.image ?? defaultAuthImage}
             alt=""
             width={1000}
             height={1250}
