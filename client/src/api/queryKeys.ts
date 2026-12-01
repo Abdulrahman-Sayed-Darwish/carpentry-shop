@@ -1,6 +1,6 @@
 import type { ProductFilters } from "@/types/product.types";
 import type { WorkFilters } from "@/types/work.types";
-
+import type { OrderFilters } from "@/types/order.types";
 export const queryKeys = {
   categories: {
     all: ["categories"] as const,
@@ -14,5 +14,10 @@ export const queryKeys = {
     all: ["works"] as const,
     list: (filters: WorkFilters) => ["works", "list", filters] as const,
     detail: (id: string) => ["works", "detail", id] as const,
+  },
+  orders: {
+    all: ["orders"] as const,
+    mine: (filters: OrderFilters) => ["orders", "mine", filters] as const,
+    detail: (id: string) => ["orders", "detail", id] as const,
   },
 } as const;
