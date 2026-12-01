@@ -1,13 +1,74 @@
 import { createBrowserRouter } from "react-router";
+import AdminRoute from "@/components/common/AdminRoute";
+import PageLoader from "@/components/common/PageLoader";
+import ProtectedRoute from "@/components/common/ProtectedRoute";
+import RootLayout from "@/components/layout/RootLayout";
+import { PATHS } from "@/routes/paths";
+import GuestRoute from "@/components/common/GuestRoute";
 
-// Each page is loaded only when its route is visited
+// Pages are lazy-loaded; the layout and guards are always needed, so they are imported directly
 export const router = createBrowserRouter([
   {
-    path: "/",
-    lazy: async () => ({ Component: (await import("@/pages/Home")).default }),
-  },
-  {
-    path: "*",
-    lazy: async () => ({ Component: (await import("@/pages/NotFound")).default }),
+    element: <RootLayout />,
+    // Shown while the first lazy page loads (also silences the HydrateFallback warning)
+    hydrateFallbackElement: <PageLoader />,
+    children: [
+      // ---- Public pages (login and register MUST stay here, outside the guards) ----
+      {
+        path: PATHS.home,
+        lazy: async () => ({ Component: (await import("@/pages/Home")).default }),
+      },
+      {
+        path: PATHS.products,
+        lazy: async () => ({ Component: (await import("@/pages/Products")).default }),
+      },
+      {
+        path: PATHS.productRoute,
+        lazy: async () => ({ Component: (await import("@/pages/ProductDetails")).default }),
+      },
+      // Guests only (logged-in users are redirected away)
+      {
+        element: <GuestRoute />,
+        children: [
+          {
+            path: PATHS.login,
+            lazy: async () => ({ Component: (await import("@/pages/Login")).default }),
+          },
+          {
+            path: PATHS.register,
+            lazy: async () => ({ Component: (await import("@/pages/Register")).default }),
+          },
+        ],
+      },
+
+      // ---- Logged-in users only ----
+      {
+        element: <ProtectedRoute />,
+        children: [
+          // TEMPORARY test route: delete when real protected pages exist
+          {
+            path: "/protected-test",
+            lazy: async () => ({ Component: (await import("@/pages/Home")).default }),
+          },
+
+          // Admin only (must stay inside ProtectedRoute)
+          {
+            element: <AdminRoute />,
+            children: [
+              // TEMPORARY test route: delete when the admin dashboard exists
+              {
+                path: "/admin-test",
+                lazy: async () => ({ Component: (await import("@/pages/Home")).default }),
+              },
+            ],
+          },
+        ],
+      },
+
+      {
+        path: "*",
+        lazy: async () => ({ Component: (await import("@/pages/NotFound")).default }),
+      },
+    ],
   },
 ]);
