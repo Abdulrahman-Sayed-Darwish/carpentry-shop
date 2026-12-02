@@ -49,10 +49,9 @@ export const router = createBrowserRouter([
       {
         element: <ProtectedRoute />,
         children: [
-          // TEMPORARY test route: delete when real protected pages exist
           {
-            path: "/protected-test",
-            lazy: async () => ({ Component: (await import("@/pages/Home")).default }),
+            path: PATHS.checkout,
+            lazy: async () => ({ Component: (await import("@/pages/Checkout")).default }),
           },
 
           // Admin only (must stay inside ProtectedRoute)
