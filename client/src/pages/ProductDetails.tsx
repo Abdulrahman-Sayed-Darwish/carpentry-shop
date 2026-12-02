@@ -11,7 +11,7 @@ import { PATHS } from "@/routes/paths";
 import { formatDimensions } from "@/utils/formatDimensions";
 import { formatPrice } from "@/utils/formatPrice";
 import { isNotFoundError } from "@/utils/errors";
-
+import AddToCart from "@/components/common/AddToCart";
 const LOW_STOCK_THRESHOLD = 5;
 
 function StockStatus({ stock }: { stock: number }) {
@@ -26,10 +26,10 @@ export default function ProductDetails() {
 
   if (isLoading) {
     return (
-      <div role="status" className="mx-auto max-w-[1200px] px-4 py-8">
+      <div role="status" className="mx-auto max-w-300 px-4 py-8">
         <span className="sr-only">جاري التحميل...</span>
         <div className="grid gap-8 md:grid-cols-2">
-          <Skeleton className="aspect-[4/3] rounded-card" />
+          <Skeleton className="aspect-4/3 rounded-card" />
           <div className="flex flex-col gap-4">
             <Skeleton className="h-10 w-3/4" />
             <Skeleton className="h-8 w-1/3" />
@@ -42,7 +42,7 @@ export default function ProductDetails() {
 
   if (isError && isNotFoundError(error)) {
     return (
-      <div className="mx-auto max-w-[1200px] px-4 py-8">
+      <div className="mx-auto max-w-300 px-4 py-8">
         <Helmet>
           <title>{`المنتج غير موجود | ${siteConfig.name}`}</title>
         </Helmet>
@@ -61,7 +61,7 @@ export default function ProductDetails() {
 
   if (isError || !product) {
     return (
-      <div className="mx-auto max-w-[1200px] px-4 py-8">
+      <div className="mx-auto max-w-300 px-4 py-8">
         <ErrorState onRetry={() => refetch()} />
       </div>
     );
@@ -80,7 +80,7 @@ export default function ProductDetails() {
         />
       </Helmet>
 
-      <div className="mx-auto max-w-[1200px] px-4 py-8">
+      <div className="mx-auto max-w-300 px-4 py-8">
         <nav aria-label="مسار الصفحة" className="mb-6 text-sm text-muted">
           <ol className="flex flex-wrap items-center gap-2">
             <li>
@@ -119,7 +119,8 @@ export default function ProductDetails() {
                 <dd>{dimensions}</dd>
               </dl>
             )}
-
+            {/* key resets the quantity when navigating to another product */}
+            <AddToCart key={product.id} product={product} />
             <a
               href={`https://wa.me/${siteConfig.whatsappNumber}?text=${whatsappText}`}
               target="_blank"

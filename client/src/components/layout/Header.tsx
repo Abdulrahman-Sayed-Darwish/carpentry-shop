@@ -6,7 +6,7 @@ import { siteConfig } from "@/config/siteConfig";
 import { useLogout } from "@/hooks/useAuth";
 import { PATHS } from "@/routes/paths";
 import { useAuthStore } from "@/store/auth.store";
-
+import { useCartCount } from "@/store/cart.store";
 const NAV_LINKS = [
   { to: PATHS.home, label: "الرئيسية", end: true },
   { to: PATHS.products, label: "المنتجات" },
@@ -23,6 +23,7 @@ const iconButtonClass =
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const cartCount = useCartCount();
   const { pathname } = useLocation();
   const status = useAuthStore((state) => state.status);
   const user = useAuthStore((state) => state.user);
@@ -50,13 +51,18 @@ export default function Header() {
         <div className="order-2 flex shrink-0 items-center gap-1 md:order-3">
           <NavLink
             to={PATHS.cart}
-            onClick={closeMenu}
-            className={({ isActive }) =>
-              `${iconButtonClass} ${isActive ? "bg-primary/10 text-primary" : ""}`
-            }
-            aria-label="السلة"
+            className={`${iconButtonClass} relative`}
+            aria-label={cartCount > 0 ? `السلة (${cartCount} قطعة)` : "السلة"}
           >
-            <ShoppingCart aria-hidden="true" size={21} />
+            <ShoppingCart aria-hidden="true" size={22} />
+            {cartCount > 0 && (
+              <span
+                aria-hidden="true"
+                className="absolute -end-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-xs font-bold text-surface"
+              >
+                {cartCount}
+              </span>
+            )}
           </NavLink>
 
           <button
