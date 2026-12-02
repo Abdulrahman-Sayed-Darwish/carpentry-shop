@@ -7,6 +7,7 @@ export const PATHS = {
   productRoute: "/products/:id", // route pattern used by the router
   customRequest: "/custom-request",
   cart: "/cart",
+  checkout: "/checkout",
   login: "/login",
   register: "/register",
   admin: "/admin",
