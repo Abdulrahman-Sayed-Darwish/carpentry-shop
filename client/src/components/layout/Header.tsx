@@ -6,7 +6,7 @@ import { siteConfig } from "@/config/siteConfig";
 import { useLogout } from "@/hooks/useAuth";
 import { PATHS } from "@/routes/paths";
 import { useAuthStore } from "@/store/auth.store";
-
+import { useCartCount } from "@/store/cart.store";
 const NAV_LINKS = [
   { to: PATHS.home, label: "الرئيسية", end: true },
   { to: PATHS.products, label: "المنتجات" },
@@ -23,6 +23,7 @@ const iconButtonClass =
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const cartCount = useCartCount();
   const { pathname } = useLocation();
   const status = useAuthStore((state) => state.status);
   const user = useAuthStore((state) => state.user);
@@ -50,13 +51,18 @@ export default function Header() {
         <div className="order-2 flex shrink-0 items-center gap-1 md:order-3">
           <NavLink
             to={PATHS.cart}
-            onClick={closeMenu}
-            className={({ isActive }) =>
-              `${iconButtonClass} ${isActive ? "bg-primary/10 text-primary" : ""}`
-            }
-            aria-label="السلة"
+            className={`${iconButtonClass} relative`}
+            aria-label={cartCount > 0 ? `السلة (${cartCount} قطعة)` : "السلة"}
           >
-            <ShoppingCart aria-hidden="true" size={21} />
+            <ShoppingCart aria-hidden="true" size={22} />
+            {cartCount > 0 && (
+              <span
+                aria-hidden="true"
+                className="absolute -inset-e-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-xs font-bold text-surface"
+              >
+                {cartCount}
+              </span>
+            )}
           </NavLink>
 
           <button
@@ -107,6 +113,11 @@ export default function Header() {
                 )}
 
                 <li className="my-1 border-t border-border/60 pt-2 md:my-0 md:ms-2 md:flex md:items-center md:gap-2 md:border-s md:border-t-0 md:ps-3 md:pt-0">
+                  <li>
+                    <NavLink to={PATHS.orders} className={linkClass} onClick={closeMenu}>
+                      طلباتي
+                    </NavLink>
+                  </li>
                   <span className="flex min-h-10 items-center px-3 text-sm whitespace-nowrap text-muted md:min-h-0 md:px-0">
                     مرحبًا، <bdi className="ms-1 font-semibold text-text">{user.username}</bdi>
                   </span>

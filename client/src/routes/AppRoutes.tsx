@@ -26,6 +26,10 @@ export const router = createBrowserRouter([
         path: PATHS.productRoute,
         lazy: async () => ({ Component: (await import("@/pages/ProductDetails")).default }),
       },
+      {
+        path: PATHS.cart,
+        lazy: async () => ({ Component: (await import("@/pages/Cart")).default }),
+      },
       // Guests only (logged-in users are redirected away)
       {
         element: <GuestRoute />,
@@ -45,10 +49,17 @@ export const router = createBrowserRouter([
       {
         element: <ProtectedRoute />,
         children: [
-          // TEMPORARY test route: delete when real protected pages exist
           {
-            path: "/protected-test",
-            lazy: async () => ({ Component: (await import("@/pages/Home")).default }),
+            path: PATHS.checkout,
+            lazy: async () => ({ Component: (await import("@/pages/Checkout")).default }),
+          },
+          {
+            path: PATHS.orders,
+            lazy: async () => ({ Component: (await import("@/pages/Orders")).default }),
+          },
+          {
+            path: PATHS.orderRoute,
+            lazy: async () => ({ Component: (await import("@/pages/OrderDetails")).default }),
           },
 
           // Admin only (must stay inside ProtectedRoute)
