@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import { PATHS } from "@/routes/paths";
 import type { Order } from "@/types/order.types";
 import { formatPrice } from "@/utils/formatPrice";
-
+import { formatOrderNumber } from "@/utils/formatOrder";
 export default function OrderConfirmation({ order }: { order: Order }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -26,7 +26,7 @@ export default function OrderConfirmation({ order }: { order: Order }) {
           <dt className="text-muted">رقم الطلب</dt>
           <dd>
             <bdi dir="ltr" className="font-bold">
-              #{order.id.slice(-6).toUpperCase()}
+              {formatOrderNumber(order.id)}
             </bdi>
           </dd>
         </div>

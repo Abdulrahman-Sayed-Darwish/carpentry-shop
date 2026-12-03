@@ -58,7 +58,7 @@ export default function Header() {
             {cartCount > 0 && (
               <span
                 aria-hidden="true"
-                className="absolute -end-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-xs font-bold text-surface"
+                className="absolute -inset-e-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-xs font-bold text-surface"
               >
                 {cartCount}
               </span>
@@ -113,6 +113,11 @@ export default function Header() {
                 )}
 
                 <li className="my-1 border-t border-border/60 pt-2 md:my-0 md:ms-2 md:flex md:items-center md:gap-2 md:border-s md:border-t-0 md:ps-3 md:pt-0">
+                  <li>
+                    <NavLink to={PATHS.orders} className={linkClass} onClick={closeMenu}>
+                      طلباتي
+                    </NavLink>
+                  </li>
                   <span className="flex min-h-10 items-center px-3 text-sm whitespace-nowrap text-muted md:min-h-0 md:px-0">
                     مرحبًا، <bdi className="ms-1 font-semibold text-text">{user.username}</bdi>
                   </span>

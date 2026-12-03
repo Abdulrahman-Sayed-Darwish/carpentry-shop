@@ -9,6 +9,8 @@ export const PATHS = {
   cart: "/cart",
   checkout: "/checkout",
   orders: "/orders",
+  orderDetails: (id: string) => `/orders/${id}`,
+  orderRoute: "/orders/:id", // route pattern used by the router
   login: "/login",
   register: "/register",
   admin: "/admin",
