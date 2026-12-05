@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
+import CustomRequestConfirmation from "@/components/custom-request/CustomRequestConfirmation";
 import CustomRequestForm from "@/components/custom-request/CustomRequestForm";
 import { siteConfig } from "@/config/siteConfig";
-import type { CustomRequest as CustomRequestType } from "@/types/customRequest.types";
+import type { CustomRequest } from "@/types/customRequest.types";
 
 export default function CustomRequestPage() {
-  const [sent, setSent] = useState<CustomRequestType | null>(null);
+  const [sent, setSent] = useState<CustomRequest | null>(null);
 
   return (
     <>
@@ -18,18 +19,16 @@ export default function CustomRequestPage() {
       </Helmet>
 
       <div className="mx-auto max-w-2xl px-4 py-8">
-        <h1 className="text-3xl text-primary">صمّم قطعتك الفريدة</h1>
-        <p className="mt-2 mb-6 text-muted">
-          ابعتلنا نوع القطعة والمقاسات وفكرتك، وهنتواصل معاك بسعر تقديري. مش محتاج حساب.
-        </p>
-
-        {/* TEMPORARY success message: replaced by a proper confirmation screen in the next step */}
         {sent ? (
-          <p role="status" className="rounded-card border border-success p-4 text-success">
-            تم استلام طلبك (رقم {sent.id.slice(-6).toUpperCase()}).
-          </p>
+          <CustomRequestConfirmation request={sent} onReset={() => setSent(null)} />
         ) : (
-          <CustomRequestForm onSuccess={setSent} />
+          <>
+            <h1 className="text-3xl text-primary">صمّم قطعتك الفريدة</h1>
+            <p className="mt-2 mb-6 text-muted">
+              ابعتلنا نوع القطعة والمقاسات وفكرتك، وهنتواصل معاك بسعر تقديري. مش محتاج حساب.
+            </p>
+            <CustomRequestForm onSuccess={setSent} />
+          </>
         )}
       </div>
     </>

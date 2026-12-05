@@ -11,6 +11,7 @@ export const PATHS = {
   orders: "/orders",
   orderDetails: (id: string) => `/orders/${id}`,
   orderRoute: "/orders/:id", // route pattern used by the router
+  myCustomRequests: "/custom-requests",
   login: "/login",
   register: "/register",
   admin: "/admin",
