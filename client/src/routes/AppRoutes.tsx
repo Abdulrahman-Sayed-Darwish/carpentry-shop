@@ -30,6 +30,10 @@ export const router = createBrowserRouter([
         path: PATHS.cart,
         lazy: async () => ({ Component: (await import("@/pages/Cart")).default }),
       },
+      {
+        path: PATHS.customRequest,
+        lazy: async () => ({ Component: (await import("@/pages/CustomRequest")).default }),
+      },
       // Guests only (logged-in users are redirected away)
       {
         element: <GuestRoute />,
