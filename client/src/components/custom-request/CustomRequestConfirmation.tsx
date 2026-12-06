@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { CircleCheck } from "lucide-react";
+import { ArrowLeft, CircleCheck, MessageCircle, Plus } from "lucide-react";
 import { Link } from "react-router";
 import Button from "@/components/ui/Button";
 import { siteConfig } from "@/config/siteConfig";
@@ -32,80 +32,119 @@ export default function CustomRequestConfirmation({
   const whatsappText = encodeURIComponent(`مرحبًا، بعتّ طلب تصنيع مخصوص رقم ${number}`);
 
   return (
-    <div className="text-center">
-      <CircleCheck aria-hidden="true" size={56} className="mx-auto text-success" />
+    <div className="mx-auto max-w-xl text-center">
+      {/* Success Icon Halo */}
+      <div className="relative mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-success/10 ring-8 ring-success/5">
+        <CircleCheck aria-hidden="true" size={44} className="text-success" />
+      </div>
 
-      <h1 ref={headingRef} tabIndex={-1} className="mt-4 text-3xl text-primary focus:outline-none">
-        تم استلام طلبك
+      {/* Confirmation Heading & Subtitle */}
+      <h1
+        ref={headingRef}
+        tabIndex={-1}
+        className="text-2xl font-extrabold tracking-tight text-primary focus:outline-none sm:text-3xl"
+      >
+        تم استلام طلبك بنجاح
       </h1>
 
-      <p className="mt-2 text-muted">
-        هنراجع التفاصيل ونتواصل معاك على{" "}
-        <bdi dir="ltr" className="font-medium text-text">
+      <p className="mx-auto mt-2.5 max-w-md text-sm leading-relaxed text-muted sm:text-base">
+        هنراجع كل التفاصيل وهنتواصل معاك على{" "}
+        <bdi
+          dir="ltr"
+          className="mx-0.5 inline-block rounded-md bg-slate-100 px-2 py-0.5 font-mono text-sm font-semibold text-text"
+        >
           {request.contact.phone}
         </bdi>{" "}
-        بسعر تقديري.
+        بالسعر التقديري ومدة التنفيذ.
       </p>
 
-      <dl className="mt-6 flex flex-col gap-2 rounded-card border border-border bg-surface p-4 text-start">
-        <div className="flex justify-between gap-4">
-          <dt className="text-muted">رقم الطلب</dt>
-          <dd>
-            <bdi dir="ltr" className="font-bold">
-              {number}
-            </bdi>
-          </dd>
+      {/* Receipt Summary Card */}
+      <div className="mt-7 overflow-hidden rounded-2xl border border-border bg-slate-50/60 text-start shadow-2xs">
+        {/* Order Number Banner */}
+        <div className="flex items-center justify-between border-b border-dashed border-border bg-surface px-5 py-4">
+          <span className="text-xs font-semibold text-muted">رقم مرجع الطلب</span>
+          <bdi
+            dir="ltr"
+            className="rounded-lg bg-primary/10 px-3 py-1 font-mono text-base font-extrabold tracking-wider text-primary ring-1 ring-primary/20 ring-inset"
+          >
+            {number}
+          </bdi>
         </div>
-        <div className="flex justify-between gap-4">
-          <dt className="text-muted">نوع القطعة</dt>
-          <dd>{request.productType}</dd>
-        </div>
-        {dimensions && (
-          <div className="flex justify-between gap-4">
-            <dt className="text-muted">المقاسات</dt>
-            <dd>{dimensions}</dd>
-          </div>
-        )}
-        {request.woodType && (
-          <div className="flex justify-between gap-4">
-            <dt className="text-muted">نوع الخشب</dt>
-            <dd>{request.woodType}</dd>
-          </div>
-        )}
-        {request.designImages.length > 0 && (
-          <div className="flex justify-between gap-4">
-            <dt className="text-muted">صور التصميم</dt>
-            <dd>{request.designImages.length}</dd>
-          </div>
-        )}
-      </dl>
 
-      {isGuest ? (
-        <p className="mt-4 text-sm text-muted">
-          احتفظ برقم الطلب، وتقدر تتابعه معانا على واتساب. ولو سجّلت حساب هتتابع طلباتك من الموقع.
-        </p>
-      ) : (
-        <p className="mt-4 text-sm text-muted">
-          تقدر تتابع حالة الطلب في أي وقت من{" "}
-          <Link to={PATHS.myCustomRequests} className="font-medium text-primary underline">
-            طلباتي المخصوصة
-          </Link>
-          .
-        </p>
-      )}
+        {/* Request Details List */}
+        <dl className="divide-y divide-border/60 px-5 py-2 text-sm">
+          <div className="flex items-center justify-between gap-4 py-3">
+            <dt className="text-muted">نوع القطعة</dt>
+            <dd className="font-semibold text-text">{request.productType}</dd>
+          </div>
 
-      <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          {dimensions && (
+            <div className="flex items-center justify-between gap-4 py-3">
+              <dt className="text-muted">المقاسات المطلوبة</dt>
+              <dd className="font-semibold text-text">{dimensions}</dd>
+            </div>
+          )}
+
+          {request.woodType && (
+            <div className="flex items-center justify-between gap-4 py-3">
+              <dt className="text-muted">نوع الخشب</dt>
+              <dd className="font-semibold text-text">{request.woodType}</dd>
+            </div>
+          )}
+
+          {request.designImages.length > 0 && (
+            <div className="flex items-center justify-between gap-4 py-3">
+              <dt className="text-muted">صور التصميم المرفقة</dt>
+              <dd className="inline-flex items-center rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-text ring-1 ring-border ring-inset">
+                {request.designImages.length} {request.designImages.length === 1 ? "صورة" : "صور"}
+              </dd>
+            </div>
+          )}
+        </dl>
+      </div>
+
+      {/* Contextual Tracking Notice (Guest vs Logged-in) */}
+      <div className="mt-5 rounded-xl border border-border/80 bg-surface px-4 py-3 text-xs leading-relaxed text-muted sm:text-sm">
+        {isGuest ? (
+          <p>
+            احتفظ برقم الطلب، وتقدر تتابعه معانا مباشرة على واتساب. ولو سجّلت حساب هتقدر تتابع كل
+            طلباتك من الموقع بسهولة.
+          </p>
+        ) : (
+          <p className="flex flex-wrap items-center justify-center gap-1.5">
+            <span>تقدر تتابع حالة الطلب في أي وقت من صفحة</span>
+            <Link
+              to={PATHS.myCustomRequests}
+              className="inline-flex items-center gap-1 font-bold text-primary underline-offset-4 hover:underline"
+            >
+              <span>طلباتي المخصوصة</span>
+              <ArrowLeft aria-hidden="true" size={14} />
+            </Link>
+          </p>
+        )}
+      </div>
+
+      {/* Primary & Secondary Actions */}
+      <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
         <a
           href={`https://wa.me/${siteConfig.whatsappNumber}?text=${whatsappText}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-12 items-center justify-center rounded-field bg-primary px-6 font-bold text-surface hover:bg-primary-dark"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-bold text-surface shadow-sm transition-all duration-200 hover:bg-primary-dark hover:shadow-md active:scale-[0.99]"
         >
-          تابع على واتساب
+          <MessageCircle aria-hidden="true" size={18} />
+          <span>تابع على واتساب</span>
           <span className="sr-only"> (يفتح في نافذة جديدة)</span>
         </a>
-        <Button variant="secondary" size="lg" onClick={onReset}>
-          ابعت طلب تاني
+
+        <Button
+          variant="secondary"
+          size="lg"
+          onClick={onReset}
+          className="inline-flex items-center justify-center gap-2 rounded-xl"
+        >
+          <Plus aria-hidden="true" size={18} />
+          <span>ابعت طلب تاني</span>
         </Button>
       </div>
     </div>

@@ -65,6 +65,16 @@ export const router = createBrowserRouter([
             path: PATHS.orderRoute,
             lazy: async () => ({ Component: (await import("@/pages/OrderDetails")).default }),
           },
+          {
+            path: PATHS.myCustomRequests,
+            lazy: async () => ({ Component: (await import("@/pages/MyCustomRequests")).default }),
+          },
+          {
+            path: PATHS.customRequestRoute,
+            lazy: async () => ({
+              Component: (await import("@/pages/CustomRequestDetails")).default,
+            }),
+          },
 
           // Admin only (must stay inside ProtectedRoute)
           {

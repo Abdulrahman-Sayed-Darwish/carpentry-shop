@@ -15,10 +15,15 @@ export interface CustomRequestDimensions {
   height?: number;
 }
 
+// GET /custom-requests/:id populates the owner; list and create return the plain id
+export interface CustomRequestOwner {
+  id: string;
+  username: string;
+  email?: string;
+}
 export interface CustomRequest {
   id: string;
-  user: string | null; // null for guests
-  contact: { name: string; phone: string };
+  user: string | CustomRequestOwner | null; // null for guests  contact: { name: string; phone: string };
   productType: string;
   dimensions?: CustomRequestDimensions;
   woodType: string;
