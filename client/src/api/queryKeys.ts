@@ -20,4 +20,9 @@ export const queryKeys = {
     mine: (filters: OrderFilters) => ["orders", "mine", filters] as const,
     detail: (id: string) => ["orders", "detail", id] as const,
   },
+  customRequests: {
+    all: ["customRequests"] as const,
+    mine: ["customRequests", "mine"] as const,
+    detail: (id: string) => ["customRequests", "detail", id] as const,
+  },
 } as const;
