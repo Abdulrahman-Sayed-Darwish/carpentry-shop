@@ -55,3 +55,22 @@ export interface OrderFilters {
   page?: number;
   limit?: number;
 }
+
+// GET /orders (admin) populates the customer; it can be null if the account was deleted
+export interface OrderCustomer {
+  id: string;
+  username: string;
+  email?: string; // the seeded admin has no email
+}
+
+export interface AdminOrder extends Omit<Order, "user"> {
+  user: OrderCustomer | null;
+}
+
+// "all" exists only in the URL. For the API, "all" means no status param at all
+export interface AdminOrderFilters {
+  page?: number;
+  limit?: number;
+  status?: OrderStatus;
+  paymentStatus?: PaymentStatus;
+}

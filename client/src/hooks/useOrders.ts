@@ -1,7 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { OrderApi } from "@/api/order.api";
+import { AdminOrderApi, OrderApi } from "@/api/order.api";
 import { queryKeys } from "@/api/queryKeys";
-import type { OrderFilters } from "@/types/order.types";
+import type { AdminOrderFilters, OrderFilters } from "@/types/order.types";
 import { isNotFoundError } from "@/utils/errors";
 
 export function useCreateOrder() {
@@ -51,5 +51,15 @@ export function useCancelOrder() {
       void queryClient.invalidateQueries({ queryKey: queryKeys.orders.all });
       void queryClient.invalidateQueries({ queryKey: queryKeys.products.all });
     },
+  });
+}
+
+//admin
+
+export function useAdminOrders(filters: AdminOrderFilters = {}) {
+  return useQuery({
+    queryKey: queryKeys.orders.admin(filters),
+    queryFn: () => AdminOrderApi.getAll(filters),
+    placeholderData: keepPreviousData, // no flicker when changing page or filter
   });
 }

@@ -24,6 +24,7 @@ export interface CustomRequestOwner {
 export interface CustomRequest {
   id: string;
   user: string | CustomRequestOwner | null; // null for guests  contact: { name: string; phone: string };
+  contact: { name: string; phone: string };
   productType: string;
   dimensions?: CustomRequestDimensions;
   woodType: string;

@@ -17,4 +17,5 @@ export const PATHS = {
   login: "/login",
   register: "/register",
   admin: "/admin",
+  adminOrders: "/admin/orders",
 } as const;
