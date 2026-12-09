@@ -1,7 +1,12 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AdminOrderApi, OrderApi } from "@/api/order.api";
 import { queryKeys } from "@/api/queryKeys";
-import type { AdminOrderFilters, OrderFilters } from "@/types/order.types";
+import type {
+  AdminOrderFilters,
+  OrderFilters,
+  OrderStatus,
+  PaymentStatus,
+} from "@/types/order.types";
 import { isNotFoundError } from "@/utils/errors";
 
 export function useCreateOrder() {
@@ -61,5 +66,40 @@ export function useAdminOrders(filters: AdminOrderFilters = {}) {
     queryKey: queryKeys.orders.admin(filters),
     queryFn: () => AdminOrderApi.getAll(filters),
     placeholderData: keepPreviousData, // no flicker when changing page or filter
+  });
+}
+export function useUpdateOrderStatus() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ id, status }: { id: string; status: OrderStatus }) =>
+      AdminOrderApi.updateStatus(id, status),
+
+    onSettled: (_updatedOrder, _error, variables) => {
+      void queryClient.invalidateQueries({
+        queryKey: queryKeys.orders.all,
+      });
+
+      if (variables.status === "cancelled") {
+        void queryClient.invalidateQueries({
+          queryKey: queryKeys.products.all,
+        });
+      }
+    },
+  });
+}
+
+export function useUpdateOrderPaymentStatus() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ id, paymentStatus }: { id: string; paymentStatus: PaymentStatus }) =>
+      AdminOrderApi.updatePayment(id, paymentStatus),
+
+    onSettled: () => {
+      void queryClient.invalidateQueries({
+        queryKey: queryKeys.orders.all,
+      });
+    },
   });
 }

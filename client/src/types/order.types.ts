@@ -6,6 +6,15 @@ export const ORDER_STATUSES = [
   "delivered",
   "cancelled",
 ] as const;
+// Mirrors ALLOWED_TRANSITIONS on the server (ordersController.js).
+// It only decides which options to show; the server stays the final authority.
+export const ORDER_TRANSITIONS: Record<OrderStatus, readonly OrderStatus[]> = {
+  pending: ["confirmed", "cancelled"],
+  confirmed: ["in-progress", "cancelled"],
+  "in-progress": ["delivered", "cancelled"],
+  delivered: [],
+  cancelled: [],
+};
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
 export const PAYMENT_STATUSES = ["unpaid", "paid"] as const;
