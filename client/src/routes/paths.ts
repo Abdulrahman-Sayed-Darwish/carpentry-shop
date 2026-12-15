@@ -18,4 +18,6 @@ export const PATHS = {
   register: "/register",
   admin: "/admin",
   adminOrders: "/admin/orders",
+  adminOrderDetails: (id: string) => `/admin/orders/${id}`,
+  adminOrderRoute: "/admin/orders/:id", // route pattern used by the router
 } as const;
