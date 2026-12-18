@@ -6,6 +6,15 @@ export const ORDER_STATUSES = [
   "delivered",
   "cancelled",
 ] as const;
+// Mirrors ALLOWED_TRANSITIONS on the server (ordersController.js).
+// It only decides which options to show; the server stays the final authority.
+export const ORDER_TRANSITIONS: Record<OrderStatus, readonly OrderStatus[]> = {
+  pending: ["confirmed", "cancelled"],
+  confirmed: ["in-progress", "cancelled"],
+  "in-progress": ["delivered", "cancelled"],
+  delivered: [],
+  cancelled: [],
+};
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
 export const PAYMENT_STATUSES = ["unpaid", "paid"] as const;
@@ -54,4 +63,23 @@ export interface CreateOrderPayload {
 export interface OrderFilters {
   page?: number;
   limit?: number;
+}
+
+// GET /orders (admin) populates the customer; it can be null if the account was deleted
+export interface OrderCustomer {
+  id: string;
+  username: string;
+  email?: string; // the seeded admin has no email
+}
+
+export interface AdminOrder extends Omit<Order, "user"> {
+  user: OrderCustomer | null;
+}
+
+// "all" exists only in the URL. For the API, "all" means no status param at all
+export interface AdminOrderFilters {
+  page?: number;
+  limit?: number;
+  status?: OrderStatus;
+  paymentStatus?: PaymentStatus;
 }

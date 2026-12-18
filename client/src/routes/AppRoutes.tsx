@@ -5,13 +5,14 @@ import ProtectedRoute from "@/components/common/ProtectedRoute";
 import RootLayout from "@/components/layout/RootLayout";
 import { PATHS } from "@/routes/paths";
 import GuestRoute from "@/components/common/GuestRoute";
+import AdminLayout from "@/components/layout/AdminLayout";
 
 // Pages are lazy-loaded; the layout and guards are always needed, so they are imported directly
 export const router = createBrowserRouter([
   {
+    hydrateFallbackElement: <PageLoader />,
     element: <RootLayout />,
     // Shown while the first lazy page loads (also silences the HydrateFallback warning)
-    hydrateFallbackElement: <PageLoader />,
     children: [
       // ---- Public pages (login and register MUST stay here, outside the guards) ----
       {
@@ -75,24 +76,51 @@ export const router = createBrowserRouter([
               Component: (await import("@/pages/CustomRequestDetails")).default,
             }),
           },
-
-          // Admin only (must stay inside ProtectedRoute)
-          {
-            element: <AdminRoute />,
-            children: [
-              // TEMPORARY test route: delete when the admin dashboard exists
-              {
-                path: "/admin-test",
-                lazy: async () => ({ Component: (await import("@/pages/Home")).default }),
-              },
-            ],
-          },
         ],
       },
 
       {
         path: "*",
         lazy: async () => ({ Component: (await import("@/pages/NotFound")).default }),
+      },
+    ],
+  },
+
+  // ---- Admin dashboard: separate branch, outside RootLayout ----
+  {
+    // Shown while the first lazy admin page loads (covers everything under this route)
+    hydrateFallbackElement: <PageLoader />,
+    element: <ProtectedRoute />,
+    children: [
+      {
+        element: <AdminRoute />,
+        children: [
+          {
+            element: <AdminLayout />,
+            path: PATHS.admin,
+            children: [
+              {
+                index: true,
+                lazy: async () => ({
+                  Component: (await import("@/pages/admin/Dashboard")).default,
+                }),
+              },
+
+              {
+                path: PATHS.adminOrderRoute,
+                lazy: async () => ({
+                  Component: (await import("@/pages/admin/OrderDetails")).default,
+                }),
+              },
+              {
+                path: PATHS.adminOrders,
+                lazy: async () => ({
+                  Component: (await import("@/pages/admin/Orders")).default,
+                }),
+              },
+            ],
+          },
+        ],
       },
     ],
   },
