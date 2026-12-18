@@ -76,7 +76,7 @@ export default function Products() {
         <meta name="description" content="تصفّح منتجاتنا الخشبية الجاهزة للطلب" />
       </Helmet>
 
-      <div className="min-h-[82vh] bg-gradient-to-b from-primary/[0.03] via-slate-50/40 to-transparent">
+      <div className="min-h-[82vh] bg-linear-to-b from-primary/3 via-slate-50/40 to-transparent">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
           {/* Page Header Banner */}
           <header className="mb-8 flex flex-col justify-between gap-4 border-b border-border/80 pb-6 sm:flex-row sm:items-end">

@@ -112,6 +112,12 @@ export const router = createBrowserRouter([
                   Component: (await import("@/pages/admin/OrderDetails")).default,
                 }),
               },
+              {
+                path: PATHS.adminOrders,
+                lazy: async () => ({
+                  Component: (await import("@/pages/admin/Orders")).default,
+                }),
+              },
             ],
           },
         ],
